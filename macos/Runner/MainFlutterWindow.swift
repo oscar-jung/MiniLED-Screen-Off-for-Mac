@@ -53,6 +53,9 @@ class MainFlutterWindow: NSWindow {
     self.styleMask = [.borderless, .fullSizeContentView]
     self.level = .screenSaver
     self.collectionBehavior = [.canJoinAllSpaces, .fullScreenAuxiliary, .ignoresCycle]
+    self.hasShadow = false
+    self.isOpaque = true
+    self.backgroundColor = NSColor.black
     self.setFrame(screen.frame, display: true)
     self.makeKeyAndOrderFront(nil)
     NSApp.activate(ignoringOtherApps: true)
@@ -66,6 +69,9 @@ class MainFlutterWindow: NSWindow {
     self.orderOut(nil)
     self.level = savedLevel
     self.styleMask = savedStyleMask
+    self.hasShadow = true
+    self.isOpaque = false
+    self.backgroundColor = NSColor.clear
     if notify {
       blackoutChannel?.invokeMethod("didExitBlackout", arguments: nil)
     }
