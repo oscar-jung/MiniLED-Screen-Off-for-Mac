@@ -1,1 +1,2 @@
 #include "ephemeral/Flutter-Generated.xcconfig"
+EXCLUDED_ARCHS = x86_64
